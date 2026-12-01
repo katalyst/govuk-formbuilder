@@ -39,12 +39,11 @@ class ExamplesController < ApplicationController
     # GET renders the form; POST always re-renders it with 422 (no persistence).
     # The button that was pressed decides whether we round-trip the value or
     # force a generic error onto the submitted field(s).
-    if request.post?
-      force_generic_errors if params[OUTCOME_PARAM] == "error"
+    force_generic_errors if request.post? && params[OUTCOME_PARAM] == "error"
+    status = request.post? ? :unprocessable_entity : :ok
 
-      render(example_template, locals: { profile: }, status: :unprocessable_entity)
-    else
-      render(example_template, locals: { profile: })
+    respond_to do |format|
+      format.html { render(example_template, locals: { profile: }, status:) }
     end
   end
 

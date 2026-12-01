@@ -8,21 +8,29 @@ class ProfilesController < ApplicationController
   def index
     @profiles = Profile.all
 
-    render(locals: { profiles: })
+    respond_to do |format|
+      format.html { render(locals: { profiles: }) }
+    end
   end
 
   def show
-    render(locals: { profile: })
+    respond_to do |format|
+      format.html { render(locals: { profile: }) }
+    end
   end
 
   def new
     @profile = Profile.new
 
-    render(locals: { profile: })
+    respond_to do |format|
+      format.html { render(locals: { profile: }) }
+    end
   end
 
   def edit
-    render(locals: { profile: })
+    respond_to do |format|
+      format.html { render(locals: { profile: }) }
+    end
   end
 
   def create
@@ -31,7 +39,9 @@ class ProfilesController < ApplicationController
     if profile.save
       redirect_to(profile, status: :see_other)
     else
-      render(:new, locals: { profile: }, status: :unprocessable_entity)
+      respond_to do |format|
+        format.html { render(:new, locals: { profile: }, status: :unprocessable_entity) }
+      end
     end
   end
 
@@ -39,7 +49,9 @@ class ProfilesController < ApplicationController
     if profile.update(profile_params)
       redirect_to(profile, status: :see_other)
     else
-      render(:edit, locals: { profile: }, status: :unprocessable_entity)
+      respond_to do |format|
+        format.html { render(:edit, locals: { profile: }, status: :unprocessable_entity) }
+      end
     end
   end
 

@@ -18,6 +18,8 @@ class GuideController < ApplicationController
     page = PAGES.find { |name| name == params[:page] }
     raise ActionController::RoutingError, "Unknown guide page" unless page
 
-    render action: page
+    respond_to do |format|
+      format.html { render action: page }
+    end
   end
 end
